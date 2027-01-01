@@ -67,7 +67,7 @@ Let’s create a new workbench next to the existing Jupyter Notebook `<USER_NAME
 
 6. Select `Allow selected permissions` for the initial login.
 
-7. You just logged into Argo CD 👏👏👏! Lets deploy a sample application through the UI. It'll be just to give you a taste of Argo CD's magic before we use it for our MLOps reasons. On Argo CD - click `CREATE APPLICATION`. You should see an empty form. Let's fill it out by setting the following:
+7. You just logged into Argo CD 👏👏👏! Lets deploy a sample application through the UI. It'll be just to give you a taste of Argo CD's magic before we use it for our MLOps reasons. On Argo CD - click `+ NEW APP`. You should see an empty form. Let's fill it out by setting the following:
    * On the "GENERAL" box
       * Application Name: `todolist`
       * Project Name: `default`

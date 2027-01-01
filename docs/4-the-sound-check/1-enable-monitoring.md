@@ -2,7 +2,7 @@
 
 > OpenShift has monitoring capabilities built in. It deploys the Prometheus stack and integrates into the OpenShift Console for consuming cluster metrics. 
 
-1. Let's view some out of the box dashboards. Go to OpenShift AI Dashboard > `AI Hub` > `Deployment` > and click on the jukebox model that is deployed on <USER_NAME>-test namespace.
+1. Let's view some out of the box dashboards. Go to OpenShift AI Dashboard > `AI hub` > `Models` > `Deployments` tab, select `<USER_NAME>-test` as the `Project` and click on the `jukebox` model.
 
     ![test-model-serving.png](./images/test-model-serving.png)
 
@@ -67,7 +67,7 @@
 
     ```
 
-    Use your OpenShift credentials and click `Allow selected permissions` to log in.
+    Click `Log in with OpenShift`, use your OpenShift credentials (`Students`) and click `Allow selected permissions` to log in.
 
 5. In order to view the dashboards, go to `Dashboards` > `grafana <USER_NAME>-toolings Dashboards` > `OpenVINO Model Server - Model Metrics`.
 

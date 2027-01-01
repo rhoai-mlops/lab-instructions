@@ -90,7 +90,7 @@ In this exercise, we will set up OpenShift Pipelines (Tekton) to automatically t
 
     ![pipeline-running-state.png](./images/pipeline-running-state.png)
 
-    As soon as the Kubeflow pipeline has been triggered, you can go to the `OpenShift AI Dashboard` >  `Develop & train` > `Pipelines` > `Runs` and click the current run to see the details. Make sure you are in `<USER_NAME>-toolings` projct.
+    As soon as the Kubeflow pipeline has been triggered, you can go to the `OpenShift AI Dashboard` >  `Develop & train` > `Pipelines` > `Runs` and click the current run to see the details. Make sure you are in `<USER_NAME>-toolings` project.
 
     ![openshift-ai-pipeline.png](./images/openshift-ai-pipeline.png)
 
@@ -108,7 +108,7 @@ In this exercise, we will set up OpenShift Pipelines (Tekton) to automatically t
 
     And you can view the metadata added to your model from the pipeline by navigating to your Model Registry and View Metadata Details
     
-    Go to `AI Hub` > `Registry` > select `<USER_NAME>-prod-registry` in the drop-down > `jukebox` > choose your model version.
+    Go to `AI hub` > `Models` > `Registry` tab > select `<USER_NAME>-prod-registry` in the `Model registry` drop-down > `jukebox` > choose your model version.
 
     ![Model Metadata](./images/model-metadata-info.png)
 

@@ -57,7 +57,7 @@ Once the model artifact and its versioning information are created, the pipeline
 
     ![argocd-jukebox-deployed](./images/argocd-jukebox-deployed.png)
 
-6. You can also go to OpenShift AI Dashboard, under `AI hub`, select `Model Deployments` in the left menu and then select one of the two projects to see the deployed models, just like we did in the inner loop.
+6. You can also go to OpenShift AI Dashboard, under `AI hub` > `Models`, open the `Deployments` tab and then select one of the two projects to see the deployed models, just like we did in the inner loop.
 
     ![rhoai-deployed-models](./images/rhoai-deployed-models.png)
 
@@ -114,7 +114,7 @@ Let's go ahead and get our UI deployed! 📺
 ![jukebox-ui](./images/jukebox-ui.png)
 
 
-6. 🤓 Stats for nerds ⌗ if you're really curious to see the API request and response, sent from the UI to our model, you can inspect it in the Dev Tools. Open up the Developer Tools (CMD + OPTION + i on 🍎) on chrome by hitting the three dots > More Tools > Developer Tools. Hit the Network tab and ensure the red button for recording is on. Back on the UI if you hit the `predict` button again, you should see the network tab fill with the HTTP request info for you to explore
+6. 🤓 Stats for nerds ⌗ if you're really curious to see the API request and response, sent from the UI to our model, you can inspect it in the Dev Tools. Open up the Developer Tools (CMD + OPTION + i on 🍎) on chrome by hitting the three dots > More Tools > Developer Tools. Hit the Network tab and ensure the red button for recording is on. Back on the UI if you hit the `Show Location` button again, you should see the network tab fill with the HTTP request info for you to explore
 
 
 ![dev-tools](./images/dev-tools.png)

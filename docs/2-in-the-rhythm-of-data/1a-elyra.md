@@ -4,9 +4,11 @@ Elyra is an open-source project that enables data scientists to create complex p
 
 Now we’ll take the notebooks from the previous exercises and use Elyra to turn them into a streamlined pipeline!
 
-1. Go back to your Workbench, and open up the file `jukebox/2-dev_datascience/4-train_save_model.pipeline`. Notice that the file has a `*.pipeline` extension, this is how Elyra saves the pipeline definition. 
+1. Go back to your Workbench, and open up the file `jukebox/2-dev_datascience/4-train-save-model.pipeline`. Notice that the file has a `*.pipeline` extension, this is how Elyra saves the pipeline definition. 
 
     You'll see two notebooks connected with a line. First one builds the model and the second one saves it to `models` bucket. The line indicates that the second one only runs if the first one is successful. These notebooks are the ones we went through in the previous exercise.
+
+    > Elyra runs the notebooks as they are saved. Make sure `2-save_model.ipynb` still has your user name and cluster domain from the previous chapter (and is saved), otherwise the pipeline can't reach your Model Registry.
 
     ![elyra.png](./images/elyra.png)
 
@@ -25,12 +27,12 @@ Now we’ll take the notebooks from the previous exercises and use Elyra to turn
     ![elyra-2.png](./images/elyra-2.png)
 
 
-4. Then drag that Notebook and drop it into `4-train_save_model.pipeline` file. Connect the `2-save_model.ipynb` and your new `4-reporting.ipynb`. This will make the reporting run after saving the model. Lastly, make sure you hit **save** to store the changes.
+4. Then drag that Notebook and drop it into `4-train-save-model.pipeline` file. Connect the `2-save_model.ipynb` and your new `4-reporting.ipynb`. This will make the reporting run after saving the model. Lastly, make sure you hit **save** to store the changes.
 
     ![elyra-3.png](./images/drag-drop-elyra.gif)
 
 
-5. Let's run the pipeline! Hit `Run Pipeline` and click `OK` It might take some time to initiate the pipeline.
+5. Let's run the pipeline! Hit `Run Pipeline` and click `Ok`. It might take some time to initiate the pipeline.
 
     ![elyra-4.png](./images/elyra-4.png)
 

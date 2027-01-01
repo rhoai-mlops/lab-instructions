@@ -47,12 +47,10 @@ Now that you know what the pipeline is supposed to do, let's go ahead and run it
 
     ```bash
         Connecting to Data Science Pipelines: https://ds-pipeline-dspa.<USER_NAME>-jukebox.svc:8443
-        /opt/app-root/lib64/python3.11/site-packages/kfp/dsl/component_decorator.py:121: FutureWarning: The default base_image used by the @dsl.component decorator will switch from 'python:3.8' to 'python:3.9' on Oct 1, 2024. To ensure your existing components work with versions of the KFP SDK released after that date, you should provide an explicit base_image argument and ensure your component works as intended on Python 3.9.
-        return component_factory.create_component_from_func(
-        /opt/app-root/lib64/python3.11/site-packages/kfp/client/client.py:159: FutureWarning: This client only works with Kubeflow Pipeline v2.0.0-beta.2 and later versions.
-        warnings.warn(
-        <IPython.core.display.HTML object><IPython.core.display.HTML object>
+        Experiment details: https://ds-pipeline-dspa.<USER_NAME>-jukebox.svc:8443/#/experiments/details/...
+        Run details: https://ds-pipeline-dspa.<USER_NAME>-jukebox.svc:8443/#/runs/details/...
     ```
+    You may also see a few `UserWarning`s from the KFP SDK; you can ignore them.
 
 
 3. Go to OpenShift AI Dashboard. From the left menu, under `Develop & train`, and go to `Pipelines` > `Runs`. You'll see there is one run with the status `Running`. Click to see the details of the pipeline run.

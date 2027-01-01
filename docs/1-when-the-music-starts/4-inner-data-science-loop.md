@@ -30,14 +30,14 @@ This inner loop is essential in data science because it allows for continuous im
     You will execute the following notebooks in order:
 
     1. `jukebox/1-data_exploration/1-data_exploration.ipynb`: Analyze the datasets we have 
-    2. `jukebox/2_dev_datascience/1-experiment-train.ipynb`: Build the model  
-    3. `jukebox/2_dev_datascience/2-save_model.ipynb`: Store the trained model   
+    2. `jukebox/2-dev_datascience/1-experiment_train.ipynb`: Build the model  
+    3. `jukebox/2-dev_datascience/2-save_model.ipynb`: Store the trained model   
 
     Some instructions before you start:
     - Execute the cells **sequentially, one at a time**.  
     - **Read all instructions carefully**, including those at the end of each notebook, which guide you to the next step.  
 
-    Once you've completed the last notebook, your model should be uploaded to the `models` bucket in MinIO. Then, return here to continue with the next steps! 😁 
+    Once you've completed the last notebook, your model should be uploaded to the `models` bucket in S4. Then, return here to continue with the next steps! 😁 
 
     OK, Let's start with the first one: `jukebox/1-data_exploration/1-data_exploration.ipynb` 🏃💨
 
@@ -47,7 +47,7 @@ This inner loop is essential in data science because it allows for continuous im
 
     ![one-eternity-later-sponge-bob](./images/one-eternity-later-sponge-bob.png)
 
-2. Welcome back! 👋 You should now have a trained model saved in MinIO, ready to be served using OpenShift AI.
+2. Welcome back! 👋 You should now have a trained model saved in S4, ready to be served using OpenShift AI.
 
     ![model_in_bucket.png](./images/model_in_bucket.png)
 
@@ -57,11 +57,11 @@ Before we deploy and test the model, let's get familiar with Model Registry!
 ## Model Registry
 You can view your registered models in OpenShift AI Dashboard and be able to deploy the model from there. 
 
-1. Go to `AI Hub` > `Registry` and see that you are viewing `<USER_NAME>-registry`.
+1. Go to `AI hub` > `Models` and open the `Registry` tab. Check that you are viewing `<USER_NAME>-registry`.
 
 ![model-registry-1.png](./images/model-registry-1.png)
 
-2. Click on `0.0.1` to see the details of your newly built model.
+2. Click on `jukebox`, then on version `0.0.1` to see the details of your newly built model.
 
 ![model-registry-2.png](./images/model-registry-2.png)
 
@@ -73,7 +73,7 @@ Now that we have our model artifacts saved in a bucket, we can deploy it in our 
 
 Let's give it a try:
 
-1. Go to Model Registry and find the model you just registered. Click `Deploy` and select `<USER_NAME>-jukebox` as your target project to deploy the model.
+1. On the `0.0.1` version page of your model, click `Deploy`. Select `<USER_NAME>-jukebox` as the target project (the `models` connection is picked for you) and click `Deploy`.
    
     ![deploy-from-registry.png](./images/deploy-from-registry.png)
 
@@ -81,15 +81,15 @@ Let's give it a try:
 
     ![deploy-model-form-1.png](./images/deploy-model-form-1.png)
 
-3. Make sure that you update **Model deployment name** as `jukebox`, and for **Model framework (name - version)** pick `onnx-1`.
+3. Make sure that you update **Model deployment name** as `jukebox`, and for **Model framework (name - version)** pick `onnx - 1`. For **Serving runtime template**, choose `Manual selection` and pick `OpenVINO Model Server`.
 
     ![deploy-model-form-2.png](./images/deploy-model-form-2.png)
 
     And click `Next`.
 
-4. For Model access:
-  -  Select `Make deployed models available through an external route`
-  -  **Uncheck** Require token authentication for now
+4. On the `Advanced settings` step, for Model access:
+  -  Select `Make model deployment available through an external route`
+  -  Leave `Require token authentication` **unchecked** for now
 
     ![deploy-model-form-3.png](./images/deploy-model-form-3.png)
 
@@ -105,6 +105,6 @@ You can also try refreshing the page if it's taking too long.
 
     ![jukebox-deployed.png](./images/jukebox-deployed.png)
 
-7. Copy the **External URL** and return to your Workbench. Open the `jukebox/2-dev_datascience/3-request_model.ipynb` notebook and follow the instructions to make some sweet predictions 🎶
+7. In your project's `Deployments` tab, click `Internal and external endpoint`, copy the **External** URL and return to your Workbench. Open the `jukebox/2-dev_datascience/3-request_model.ipynb` notebook and follow the instructions to make some sweet predictions 🎶
 
     ![jukebox-deployed-2.png](./images/jukebox-deployed-2.png)

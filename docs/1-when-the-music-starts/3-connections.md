@@ -4,12 +4,12 @@ Object storage provides a flexible and scalable way to store large amounts of un
 
 ### Walk through the Object Storage
 
-> MinIO is one of the most popular object storage out there. It is tailored for cloud-native setups so it is fairly quick to spin up an instance for experimentations. It is also compatible with Amazon S3 API, accessible via a RESTful HTTP API, making integration with cloud-native applications and automation pretty straightforward.
+> S4 (Super Simple Storage Service) is a lightweight, S3-compatible object storage with a web UI. It is tailored for cloud-native setups so it is fairly quick to spin up an instance for experimentations. As it speaks the Amazon S3 API, integration with cloud-native applications and automation is pretty straightforward.
 
-1. For simplicity, a MinIO instance is already installed in your dev environment for you. You can access MinIO via UI and check that there are already four buckets created for you. Below is the link to your MinIO instance. You can use the same credentials; `<USER_NAME>` as username, `<PASSWORD>` as password.
+1. For simplicity, an S4 instance is already installed in your dev environment for you. You can access S4 via its UI and check that there are already four buckets created for you: in `Storage Browser`, open the `Storage Location` dropdown. Below is the link to your S4 instance. You can use the same credentials; `<USER_NAME>` as username, `<PASSWORD>` as password.
 
 
-MinIO UI: [https://minio-ui-<USER_NAME>-jukebox.<CLUSTER_DOMAIN>](https://minio-ui-<USER_NAME>-jukebox.<CLUSTER_DOMAIN>)
+S4 UI: [https://s4-<USER_NAME>-jukebox.<CLUSTER_DOMAIN>](https://s4-<USER_NAME>-jukebox.<CLUSTER_DOMAIN>)
 
 
 ![minio-ui.png](./images/minio-ui.png)
@@ -18,7 +18,7 @@ The `models` bucket is where we will store our models, and the `pipeline` bucket
 
 ## Connections
 
-1. If you return to the OpenShift AI Dashboard, under `Data Science Projects` > `<USER_NAME>-jukebox`, there is a section called `Connections`. There you’ll notice four `Connections` have already been created for you. These connections are objects that store MinIO endpoint and bucket information. You can view their details by clicking the three dots on the right-hand side and selecting `Edit`.
+1. If you return to the OpenShift AI Dashboard, under `Projects` > `<USER_NAME>-jukebox`, there is a tab called `Connections`. There you’ll notice four `Connections` have already been created for you. These connections are objects that store the S4 endpoint and bucket information. You can view their details by clicking the three dots on the right-hand side and selecting `Edit`.
 
 > Connections also help us to expose bucket information as environment variables to our workbenches, allowing us to use such information without hardcoding them into our code.
 

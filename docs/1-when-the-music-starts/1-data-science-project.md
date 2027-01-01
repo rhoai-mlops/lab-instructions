@@ -1,6 +1,6 @@
 ## Data Science Project
 
-1. Login to [OpenShift AI](https://data-science-gateway.<CLUSTER_DOMAIN>). The link and the credentials will be provided by your instructor. You'll see there are already two `Data Science Projects` created for you. 
+1. Login to [OpenShift AI](https://rh-ai.<CLUSTER_DOMAIN>) with the `Students` login option. The link and the credentials will be provided by your instructor. Under `Projects`, you'll see there are already two projects created for you. 
 
 ![datascienceproject.png](./images/datascienceproject.png)
 
@@ -8,23 +8,23 @@
 
 ![datascienceproject-2.png](./images/datascienceproject-2.png)
 
-3. Let's create a notebook. Click `Create a Workbench`. OpenShift AI Dashboard is pretty intuitive, isn't it? :)
+3. Let's create a notebook. Open the `Workbenches` tab and click `Create workbench`. OpenShift AI Dashboard is pretty intuitive, isn't it? :)
 
    Select a name you want, could be something like `<USER_NAME>-hitmusic-wb` 🎺
 
     **Notebook Image:** 
 
     - Image selection: `Jupyter | Data Science | CPU | Python 3.12`
-    - Version selection: `2025.2`
+    - Version selection: `3.6`
   
     **Deployment size**
-    - Hardware profile: `default`
+    - Hardware profile: `default-profile`
     - Expand `Customize resource requests and limits` to increase `Memory`:
       - **Memory requests:** `6 GiB`
       - **Memory limits:** `8 GiB`
 
     **Environment variables**
-    - Click `Add variable` > choose `Config Map` > `Key / value` and add below values:
+    - Click `Add variable` > select `ConfigMap` > `Create` and add below values:
       - **Key:** `PIP_INDEX_URL`
       - **Value:** `https://pypi.org/simple`
 
@@ -34,7 +34,7 @@
     **Connections**
     - Select `Attach existing connections`
   
-      From the dropdown menu, select `models` and click `Attach`
+      From the `Connections` dropdown, select `models` and click `Attach`
        
 ..and finally, hit `Create workbench`.
 

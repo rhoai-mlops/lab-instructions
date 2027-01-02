@@ -123,7 +123,7 @@ To apply new changes to our feature store, we can add a step to our Continuous T
    
     You can keep track of the OpenShift pipeline in the `OpenShift Console` by going to `Pipelines` -> `Pipeline Runs`.  
 
-    And don't forget that you can see the Kubeflow pipeline in OpenShift AI under `Experiments` -> `Experiment and Runs` -> `training`.  
+    And don't forget that you can see the Kubeflow pipeline in OpenShift AI under `Develop & train` > `Pipelines` > `Runs` in your `<USER_NAME>-toolings` project.  
 
     When the OpenShift pipeline has finished, we have a new model deployed ready to be tested.
 

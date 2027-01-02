@@ -97,7 +97,7 @@ Let's first deploy Feast in our `<USER_NAME>-toolings` namespace through GitOps!
     </code></pre></div>
 
 
-7. Feast comes with an integrated UI! Go to OpenShift AI Dashboard > `Develop and train` > `Feature store` > `Overview` and select `<USER_NAME>_music` from the dropdown.
+7. Feast comes with an integrated UI! Go to OpenShift AI Dashboard > `Develop & train` > `Feature store` > `Overview` and select `<USER_NAME>_music` from the dropdown.
 
  ![feast-ui.png](./images/feast-ui.png)
 
@@ -111,7 +111,7 @@ Let's first deploy Feast in our `<USER_NAME>-toolings` namespace through GitOps!
 
   ![edit-workbench.png](./images/edit-workbench.png)
 
-9. Scroll down to the end and select `<USER_NAME>-music` as the Feature Store to connect your workbench to the Feature Store.
+9. Scroll down to `Connected feature stores` and click `Select feature stores`. Tick `<USER_NAME>_music` and click `Select`. Then hit `Update workbench` to connect your workbench to the Feature Store.
 
   ![feast-workbench.png](./images/feast-workbench.png)
 

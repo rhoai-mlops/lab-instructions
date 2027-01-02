@@ -10,23 +10,30 @@ SHAP (SHapley Additive exPlanations) values will tell us what input features lik
 
 Let's get started.
 
-1. We'll use TrustyAI workbench which already has all the necessary libraries and configuration. It'll just make things easier for us. Go to `OpenShift AI Dashboard` >  `Data Science Projects` > `<USER_NAME>-jukebox` > `Workbenches` and click `Create a Workbench`.
+1. We'll use TrustyAI workbench which already has all the necessary libraries and configuration. It'll just make things easier for us. Go to `OpenShift AI Dashboard` > `Projects` > `<USER_NAME>-jukebox` > `Workbenches` and click `Create workbench`.
 
   Select a name you want, could be something like `trustyai-wb` 
 
-  For Notebook Image: 
+    **Notebook Image:** 
 
-  - Image selection: `TrustyAI`
+    - Image selection: `Jupyter | TrustyAI | CPU | Python 3.12`
+    - Version selection: `3.6`
 
-  - Version selection: `2025.1`
+    **Deployment size**
+    - Hardware profile: `default-profile`
 
-  - Container size: `Small`
+    **Environment variables**
+    - Click `Add variable` > select `ConfigMap` > `Create` and add below values:
+      - **Key:** `PIP_INDEX_URL`
+      - **Value:** `https://pypi.org/simple`
 
-  - Cluster storage: Create new persistent storage with size `20 GB`. 
+    **Cluster storage**
+    - Leave it as max 20 GiB.
 
-  - For Connections, choose `Attach existing connections`
-    
-    From the dropdown menu, select `models`
+    **Connections**
+    - Select `Attach existing connections`
+
+      From the `Connections` dropdown, select `models` and click `Attach`
 
   Leave the rest as it is and hit `Create workbench`.
 

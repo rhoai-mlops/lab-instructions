@@ -31,7 +31,7 @@ TrustyAI is an open source community dedicated to providing a diverse toolkit fo
     git push
     ```
 
-4. Check if the TrustyAI is deployed in your `test` and `prod` environment. Go to `AI Hub` > `Deployments`, and select the `jukebox` running on `<USER_NAME>-test` namespace to observe there is a new tab called `Model bias` now.
+4. Check if the TrustyAI is deployed in your `test` and `prod` environment. Go to `AI hub` > `Models` > `Deployments` tab, and select the `jukebox` running in the `<USER_NAME>-test` project to observe there is a new tab called `Model bias` now.
 
     ![trustyai-model-bias.png](./images/trustyai-model-bias.png)
 
@@ -71,7 +71,7 @@ Ensuring that your models are fair and unbiased is a crucial part of establishin
 
 In our case, we will take a feature of our data (`is_explicit`) and see if the model is biased towards a given country (let's say `France`) when the songs are explicit. 
 
-1. We can set this up either through OpenShift AI UI or through the notebook. Let's set it from UI this time. Go to `OpenShift AI Dashboard` > `AI Hub` > `Deployments`. Select `<USER_NAME>-test` project for  `jukebox` and click `Model bias`, then hit `Configure`.
+1. We can set this up either through OpenShift AI UI or through the notebook. Let's set it from UI this time. Go to `OpenShift AI Dashboard` > `AI hub` > `Models` > `Deployments` tab. Select `<USER_NAME>-test` as the project, click `jukebox`, open the `Model bias` tab and hit `Configure`.
 
     ![bias-monitoring.png](./images/bias-monitoring.png)
 
@@ -84,12 +84,16 @@ In our case, we will take a feature of our data (`is_explicit`) and see if the m
     - Unprivileged value: `0.0`
     - Output: `output-13`
     - Output value: `0.5`
-    - Violation threshold: `0,1`
+    - Violation threshold: `0.1`
     - Metric batch size: `1000`
 
     ![bias-monitoring-2.png](./images/bias-monitoring-2.png)
 
-3. Click `View Metrics`. You should see a view like this:
+3. Click `Configure`. TrustyAI now calculates the `fairness` metric regularly and publishes it to Prometheus. Go to `OpenShift Console` > `Observe` > `Metrics`, select the `<USER_NAME>-test` project and run the below query to see the Statistical Parity Difference over time:
+    ```bash
+    trustyai_spd{requestName="fairness"}
+    ```
+    Values between `-0.1` and `0.1` (the violation threshold) mean that explicit and non-explicit songs get a similar outcome for this country.
 
     ![bias-monitoring-3.png](./images/bias-monitoring-3.png)
 

@@ -37,10 +37,10 @@ In OpenShift's monitoring stack, we have Alert Manager that we can use to trigge
             rules:
             - alert: jukebox-datadrift-alert
             annotations:
-                message: 'jukebox meanshift p-value has dropped below 0.05 for danceability, 
-                          indicating a drift in data over the last 5000 samples compared to the training data.'
-            expr: trustyai_meanshift{namespace="{{ .Release.Namespace }}", subcategory="danceability"}<0.05
-            for: 10m
+                message: 'jukebox meanshift score for danceability is beyond +/-2,
+                          indicating a significant drift in the incoming data compared to the training data.'
+            expr: abs(trustyai_meanshift{namespace="{{ .Release.Namespace }}", subcategory="danceability"}) > 2
+            for: 1m
             labels:
                 severity: "critical"
     </code></pre></div>

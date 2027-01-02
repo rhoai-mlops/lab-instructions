@@ -90,7 +90,7 @@ In this exercise, we will set up OpenShift Pipelines (Tekton) to automatically t
 
     ![pipeline-running-state.png](./images/pipeline-running-state.png)
 
-    As soon as the Kubeflow pipeline has been triggered, you can go to the `OpenShift AI Dashboard` >  `Pipelines` > `Runs` and click the current run to see the details. Make sure you are in `<USER_NAME>-toolings` project.
+    As soon as the Kubeflow pipeline has been triggered, you can go to the `OpenShift AI Dashboard` >  `Develop & train` > `Pipelines` > `Runs` and click the current run to see the details. Make sure you are in `<USER_NAME>-toolings` project.
 
     ![openshift-ai-pipeline.png](./images/openshift-ai-pipeline.png)
 

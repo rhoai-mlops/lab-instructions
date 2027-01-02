@@ -102,7 +102,7 @@ And we have a bit of groundwork to cover first to set everything up properly.
 
     ![data-pipeline-download.gif](./images/data-pipeline-download.gif)
 
-2. In OpenShift AI Dashboard, go to `Pipelines` > `Pipeline definitions` , select `<USER_NAME>-toolings` as the project, and click `Import pipeline`. 
+2. In OpenShift AI Dashboard, go to `Develop & train` > `Pipelines` > `Pipeline definitions` , select `<USER_NAME>-toolings` as the project, and click `Import pipeline`. 
 
     ![import-pipeline-1.png](./images/import-pipeline-1.png)
 
@@ -146,11 +146,11 @@ And we have a bit of groundwork to cover first to set everything up properly.
 
     ..and hit `Create schedule`.
 
-5. You can see this scheduled runs under `Pipelines` > `Runs`  > `Schedules`
+5. You can see this scheduled runs under `Develop & train` > `Pipelines` > `Runs`  > `Schedules`
 
     ![view-scheduled-runs.png](./images/view-scheduled-runs.png)
 
-6. But let's not wait for it to run. Just like we scheduled, we can also create an ad-hoc run. Go back to  `Pipelines` > `Pipeline definitions` > `data-pipeline-with-dvc` and click `Actions` on the upper right corner again, and select `Create run`.
+6. But let's not wait for it to run. Just like we scheduled, we can also create an ad-hoc run. Go back to  `Develop & train` > `Pipelines` > `Pipeline definitions` > `data-pipeline-with-dvc` and click `Actions` on the upper right corner again, and select `Create run`.
 
     ![create-run.png](./images/create-run.png)
 

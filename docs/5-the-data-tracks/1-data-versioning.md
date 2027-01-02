@@ -27,7 +27,7 @@ Let's start by moving some data into the bucket.
 
     ![data-pipeline.png](./images/data-pipeline.png)
 
-    This will trigger the pipeline that you can view on `OpenShift AI Dashboard` > `Pipelines` > `Runs` in your `<USER_NAME>-jukebox` project.
+    This will trigger the pipeline that you can view on `OpenShift AI Dashboard` > `Develop & train` > `Pipelines` > `Runs` in your `<USER_NAME>-jukebox` project.
 
     ![etl-pipeline.png](./images/etl-pipeline.png)
 

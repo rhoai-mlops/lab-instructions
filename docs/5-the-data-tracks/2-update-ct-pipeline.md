@@ -36,15 +36,15 @@ And we have a bit of groundwork to cover first to set everything up properly.
     <div class="highlight" style="background: #f7f7f7; overflow-x: auto; padding: 10px;">
     <pre><code class="language-python">
     def training_pipeline(hyperparameters: dict, model_name: str, version: str, cluster_domain: str, model_storage_pvc: str, prod_flag: bool):
-        ### 🐶 Fetches Data from GitHub
+        ### 🐶 Fetch Data from GitHub
         fetch_task = fetch_data() # 👈 Comment out this one
     </code></pre></div>
 
 
-2. After you comment out `fetch_data()`, paste the below function right under `### 🍇 Fetches data from DVC` comment. And make sure you save the file!
+2. After you comment out `fetch_data()`, paste the below function right under `### 🍇 Fetch Data from DVC` comment. And make sure you save the file!
 
     ```python
-        ### 🍇 Fetches data from DVC
+        ### 🍇 Fetch Data from DVC
         fetch_task = fetch_data_from_dvc(
             cluster_domain = cluster_domain,
             git_version = version
@@ -102,7 +102,7 @@ And we have a bit of groundwork to cover first to set everything up properly.
 
     ![data-pipeline-download.gif](./images/data-pipeline-download.gif)
 
-2. In OpenShift AI Dashboard, go to `Develop & train` > `Pipelines` > `Pipelines definitions` , select `<USER_NAME>-toolings` as the project, and click `Import pipeline`. 
+2. In OpenShift AI Dashboard, go to `Pipelines` > `Pipeline definitions` , select `<USER_NAME>-toolings` as the project, and click `Import pipeline`. 
 
     ![import-pipeline-1.png](./images/import-pipeline-1.png)
 
@@ -118,7 +118,7 @@ And we have a bit of groundwork to cover first to set everything up properly.
 
 4. Ideally, you’d want to set up this data pipeline to run periodically. This way, whenever fresh data becomes available, the pipeline can process it, transform it, version it, and retrain the model using the updated data. Let’s see how to set this up.
 
-    While you are in `data-pipeline-with-dvc` view, click `Action` from upper right corner, and select `Create schedule`.
+    While you are in `data-pipeline-with-dvc` view, click `Actions` from upper right corner, and select `Create schedule`.
 
     ![schedule-run-1.png](./images/schedule-run-1.png)
 
@@ -146,11 +146,11 @@ And we have a bit of groundwork to cover first to set everything up properly.
 
     ..and hit `Create schedule`.
 
-5. You can see this scheduled runs under `Develop & train` > `Pipelines` > `Runs`  > `Schedules`
+5. You can see this scheduled runs under `Pipelines` > `Runs`  > `Schedules`
 
     ![view-scheduled-runs.png](./images/view-scheduled-runs.png)
 
-6. But let's not wait for it to run. Just like we scheduled, we can also create an ad-hoc run. Go back to  `Develop & train` > `Pipelines`> `Pipeline definitions` > `data-pipeline-with-dvc` and click `Actions` on the upper right corner again, and select `Create run`.
+6. But let's not wait for it to run. Just like we scheduled, we can also create an ad-hoc run. Go back to  `Pipelines` > `Pipeline definitions` > `data-pipeline-with-dvc` and click `Actions` on the upper right corner again, and select `Create run`.
 
     ![create-run.png](./images/create-run.png)
 

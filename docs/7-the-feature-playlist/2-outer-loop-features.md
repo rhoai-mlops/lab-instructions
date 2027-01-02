@@ -14,7 +14,7 @@ To set this up:
 
 1. Open your Jupyter Notebook workbench.
 2. Navigate to the file `3-prod_datascience/prod_train_save_pipeline.py`.  
-3. Locate the section labeled `### 🍇 Fetches data from DVC` and comment out all the lines under this heading. 
+3. Locate the section labeled `### 🍇 Fetch Data from DVC` and comment out all the lines under this heading. 
    
    > 🪄 Pro tip: Select all the lines you want to comment out, then hit CTRL/Command + `/`
 
@@ -23,7 +23,7 @@ To set this up:
    <!-- ## ADD GIF HERE MAYBE? ## -->
     <div class="highlight" style="background: #f7f7f7; overflow-x: auto; padding: 10px;">
     <pre><code class="language-python">
-        ### 🍇 Fetches data from DVC
+        ### 🍇 Fetch Data from DVC
         # fetch_task = fetch_data_from_dvc(
         #     cluster_domain = cluster_domain,
         #     git_version = version

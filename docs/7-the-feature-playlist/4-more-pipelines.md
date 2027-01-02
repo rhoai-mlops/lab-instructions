@@ -24,7 +24,7 @@ With only the most recent data materialized, we'll reduce unnecessary data load 
 
 3. This will create a new file called `song-properties-etl.yaml`, download this file 🗃️
    
-4. In `OpenShift AI` dashboard, go to `Develop & train` > `Pipelines` > `Pipeline definitions` and navigate to your `<USER_NAME>-toolings` project. Then click on your `data-pipeline-with-dvc` pipeline -> `Actions` -> `Upload new version`.  
+4. In `OpenShift AI` dashboard, go to `Pipelines` > `Pipeline definitions` and navigate to your `<USER_NAME>-toolings` project. Then click on your `data-pipeline-with-dvc` pipeline -> `Actions` -> `Upload new version`.  
 Then upload the `song-properties-etl.yaml` you just downloaded.
    
     ![import-new-version.png](./images/import-new-version.png)

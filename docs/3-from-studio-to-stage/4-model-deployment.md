@@ -33,7 +33,7 @@ Once the model artifact and its versioning information are created, the pipeline
     ```yaml
     chart_path: charts/model-deployment/simple
     name: jukebox
-    version: latest
+    version: 1.2
     image_repository: quay.io
     image_namespace: rhoai-mlops
     ```

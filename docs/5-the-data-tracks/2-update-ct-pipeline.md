@@ -4,12 +4,12 @@ With data versioning in place, we can now enhance our pipeline to utilize the `d
 
 And we have a bit of groundwork to cover first to set everything up properly.
 
-### Setup MinIO
+### Setup S4
 
-1. We need to have `data` and `data-cache` buckets in our MLOps environment too. Previously, we were in inner loop, buckets were already there. But in MLOps environment we aim to practice GitOps as much as we can, so we store bucket info as code in Git too. Go back to your `<USER_NAME>-mlops-toolings` workbench (code-server) and update `mlops-gitops/toolings/minio/config.yaml` as below:
+1. We need to have `data` and `data-cache` buckets in our MLOps environment too. Previously, we were in inner loop, buckets were already there. But in MLOps environment we aim to practice GitOps as much as we can, so we store bucket info as code in Git too. Go back to your `<USER_NAME>-mlops-toolings` workbench (code-server) and update `mlops-gitops/toolings/s4/config.yaml` as below:
 
     ```bash
-    chart_path: charts/minio
+    chart_path: charts/s4
     buckets:
     - name: pipeline
     - name: models

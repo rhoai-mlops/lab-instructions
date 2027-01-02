@@ -49,6 +49,7 @@ Now that you know what the pipeline is supposed to do, let's go ahead and run it
         Connecting to Data Science Pipelines: https://ds-pipeline-dspa.<USER_NAME>-jukebox.svc:8443
         Experiment details: https://ds-pipeline-dspa.<USER_NAME>-jukebox.svc:8443/#/experiments/details/...
         Run details: https://ds-pipeline-dspa.<USER_NAME>-jukebox.svc:8443/#/runs/details/...
+        Started run ...
     ```
     You may also see a few `UserWarning`s from the KFP SDK; you can ignore them.
 
@@ -68,7 +69,20 @@ Now that you know what the pipeline is supposed to do, let's go ahead and run it
 
     Take some time to explore this view and familiarize yourself with its features. The pipeline might take a while to finish on its first run, but you don’t need to wait for it to complete. Feel free to move on to the next steps!
 
-4. The next step is to set up the MLOps environment, enabling this pipeline to run automatically and supporting many other MLOps practices. This is where our MLOps adventure starts! 🙌
+4. Remember experiment tracking from the inner loop? 🧪 This pipeline is tracked in MLflow too, in the same `jukebox-training` experiment. Look at the end of `prod_train_save_pipeline.py`: it starts the run with `mlflow_experiment="jukebox-training"`, and OpenShift AI does the rest.
+
+    Go to `Develop & train` > `Experiments`, select `<USER_NAME>-jukebox` as the project and open `jukebox-training`. Next to your `notebook-training` run, there is a new run with the same name as your pipeline run (`kfp-training-pipeline <date>`).
+
+    ![mlflow-pipeline-run.png](./images/mlflow-pipeline-run.png)
+
+    Expand it to see one run per pipeline step. OpenShift AI gives every step its own MLflow run, and our `train_model` and `evaluate_keras_model_performance` steps log to it (have a look at the end of `train_model.py` and `evaluate_model.py`):
+
+    - `train-model` has the parameters and the metrics of each epoch
+    - `evaluate-keras-model-performance` has the test accuracy
+
+    The pipeline run itself shows `epochs` and `test_accuracy`, so you can compare it with your notebook run right away. Same data, same settings... same accuracy? 😉 _The pipeline needs to finish for all values to show up._
+
+5. The next step is to set up the MLOps environment, enabling this pipeline to run automatically and supporting many other MLOps practices. This is where our MLOps adventure starts! 🙌
 
 > 📖🤓 **Extra Info: Component Registry**  
 We have quite a few different components used in our pipeline.  

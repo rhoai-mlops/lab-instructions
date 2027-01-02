@@ -5,6 +5,7 @@
   <!-- * [✨ Git Setup](1-when-the-music-starts/2-git-setup.md) -->
   * [🎶 Connections](1-when-the-music-starts/3-connections.md)
   * [🪴 Data Science Inner Loop](1-when-the-music-starts/4-inner-data-science-loop.md)
+  * [🧪 Experiment Tracking](1-when-the-music-starts/5-experiment-tracking.md)
 * [2. In the Rhythm of Data](2-in-the-rhythm-of-data/README.md)
   * [🪄 Training Pipeline](2-in-the-rhythm-of-data/1-training-pipeline.md)
     * [☘️ Elyra](2-in-the-rhythm-of-data/1a-elyra.md)
@@ -15,6 +16,7 @@
   * [🧤 Extend Toolings](3-from-studio-to-stage/3-extend-toolings.md)
   * [🏄‍♂️ Model Deployment](3-from-studio-to-stage/4-model-deployment.md)
   * [🤖 Continuous Training Pipeline](3-from-studio-to-stage/5-continuous-training-pipelines.md)
+  * [🧪 Track the Continuous Training](3-from-studio-to-stage/5b-experiment-tracking.md)
   * [🍒 Post Deployment Pipeline](3-from-studio-to-stage/6-post-deployment-pipeline.md)
 * [4. The Sound Check](4-the-sound-check/README.md)
   * [🔭 Enable Monitoring](4-the-sound-check/1-enable-monitoring.md)

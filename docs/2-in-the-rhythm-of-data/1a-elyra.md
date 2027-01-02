@@ -44,4 +44,6 @@ Now we’ll take the notebooks from the previous exercises and use Elyra to turn
 
     ![elyra-6.png](./images/elyra-6.png)
 
+    The `1-experiment_train.ipynb` step also tracked its training in MLflow 🧪 Runs started from Elyra can't choose an MLflow experiment, so you'll find this one in the `AIP-default` experiment of your `<USER_NAME>-jukebox` project, under `Develop & train` > `Experiments`.
+
     As you experienced, Elyra is pretty straightforward and easy to set up! It is great to start with, however when we need more complex pipelines, it's better to transition to a tool like KFP that has more advanced features. 

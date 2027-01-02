@@ -30,7 +30,7 @@ This inner loop is essential in data science because it allows for continuous im
     You will execute the following notebooks in order:
 
     1. `jukebox/1-data_exploration/1-data_exploration.ipynb`: Analyze the datasets we have 
-    2. `jukebox/2-dev_datascience/1-experiment_train.ipynb`: Build the model  
+    2. `jukebox/2-dev_datascience/1-experiment_train.ipynb`: Build the model (and track the training in MLflow, more on that at the end of this chapter)  
     3. `jukebox/2-dev_datascience/2-save_model.ipynb`: Store the trained model   
 
     Some instructions before you start:

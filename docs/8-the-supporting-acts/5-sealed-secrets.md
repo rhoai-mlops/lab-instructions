@@ -117,6 +117,7 @@ Sealed Secrets allows us to _seal_ Kubernetes secrets by using a utility called 
     ```yaml
     repo_url: https://github.com/redhat-cop/helm-charts.git
     chart_path: charts/sonarqube
+    fullnameOverride: sonarqube
     account:
       existingSecret: sonarqube-auth # 👈 this is the change
     plugins:

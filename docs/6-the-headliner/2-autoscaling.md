@@ -29,7 +29,7 @@ Luckily for us, autoscaling based on the resource consumption or incoming reques
     annotations:
       openshift.io/display-name: jukebox
       security.opendatahub.io/enable-auth: 'false'
-      serving.kserve.io/deploymentMode: RawDeployment
+      serving.kserve.io/deploymentMode: Standard
       serving.kserve.io/autoscalerClass: hpa ### 👈 this does the magic 🔮
     ...
     spec: ### 👈 and this 🔮
@@ -95,7 +95,7 @@ In this case, we are going to look at the number of requests the model is gettin
     annotations:
       openshift.io/display-name: jukebox
       security.opendatahub.io/enable-auth: 'false'
-      serving.kserve.io/deploymentMode: RawDeployment
+      serving.kserve.io/deploymentMode: Standard
       serving.kserve.io/autoscalerClass: keda ### 👈 this does the magic 🔮
     ...
     spec: ### 👈 and this 🔮

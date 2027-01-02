@@ -1,52 +1,32 @@
 ## AI500 Cluster Setup
 
 <p class="warn">
-    ⛷️ <b>NOTE</b> ⛷️ - You need an OpenShift 4.19+ cluster with cluster-admin privilege.
+    ⛷️ <b>NOTE</b> ⛷️ - You need an OpenShift 5 cluster with cluster-admin privilege. The lab installs OpenShift AI 3.6. For an OpenShift 4 cluster, use the <code>prod</code> branch of the deploy-lab repository.
 </p>
 
 Just like we practice throughout the course, we keep the cluster configuration as code in a GitHub repository: https://github.com/rhoai-mlops/deploy-lab
 
 This repository has three parts:
 - A Helm chart to deploy operators for installing products in OpenShift AI.
-- A Helm chart to configure logging stack, user workload monitoring and so on.
+- A Helm chart to configure OpenShift AI, S4 object storage, the logging stack, user workload monitoring and so on.
 - And lastly a Helm chart for the student environments.
 
+The cluster is expected to log in with `htpasswd`. If your cluster comes with a Keycloak login instead, see `cluster-prep/README.md` in the repository first.
 
 ## Installation
-First step is installing the base operators.
+
+The `install.sh` script installs the three charts in order and waits for each part to be ready:
 
 ```bash
 git clone https://github.com/rhoai-mlops/deploy-lab.git
-cd deploy-lab/operators
-helm dep up
-helm upgrade --install ai500-base . --namespace ai500 --create-namespace
+cd deploy-lab
+ATTENDEES=5 ./install.sh # number of users you want to create
 ```
 
-When the above is successful (which might take up to 15 mins), you can run the following for the second part of the installation:
-
-```bash
-cd ../toolings
-helm dep up
-helm upgrade --install ai500-toolings . --namespace ai500 --create-namespace 
-```
-Again, this could also take some time 🙈
-
-Lastly, deploy the student content:
-
-```bash
-cd ../student-content
-helm dep up
-helm upgrade --install ai500-student-content . --namespace ai500 --create-namespace --set cluster_domain=<CLUSTER_DOMAIN> --set attendees=5 # number of users you want to create
-```
-
-If you are not sure what your cluster domain is, here is a one-liner you can use to get it:
-
-```bash
-oc get ingresscontroller default -n openshift-ingress-operator -o jsonpath='{.status.domain}'
-```
+This can take 30 minutes or more 🙈 The script finds the cluster domain on its own and adds a `Students` login with the student users.
 
 ## Verify The Installation
-Log in to the cluster via UI and use `htpasswd` login with your student username and password. You should only see `<USER_NAME>` and `<USER_NAME>-toolings` namespaces. 
+Log in to the cluster via UI and use the `Students` login with your student username and password. You should only see your own projects: `<USER_NAME>-jukebox`, `<USER_NAME>-toolings`, `<USER_NAME>-test` and `<USER_NAME>-prod`. 
 
 
 ## Getting the Necessary Links
